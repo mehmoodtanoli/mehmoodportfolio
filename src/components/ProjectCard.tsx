@@ -66,7 +66,9 @@ const ProjectCard = ({
             </a>
           ) : (
             <button
-              className={cn(buttonVariants({ size: "sm", variant: "secondary" }))}
+              className={cn(
+                buttonVariants({ size: "sm", variant: "secondary" }),
+              )}
               disabled
             >
               Coming Soon
