@@ -36,7 +36,7 @@ const Projects = () => {
         "A scalable multi-tenant SaaS platform designed to help businesses manage clients, projects, invoices, and team collaboration in one centralized system. Built with a full-stack architecture, the application focuses on performance, security, and clean UI/UX. It includes role-based access control, real-time updates, and modular components to support growing teams and production-level deployment.",
       imageUrl: "",
       liveUrl: "",
-      repoUrl: "https://github.com/mehmoodtanoli",
+      repoUrl: "https://github.com/mehmoodtanoli/Multi-tenant-SaaS-System-CPMS-.git",
       tags: ["React", "Tailwind", "Node.js", "Express", "Supabase"],
       status: "in-progress" as const,
     },
