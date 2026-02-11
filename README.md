@@ -1,59 +1,98 @@
-# Welcome to your project
+🚀 Mehmood Tanoli – Full-Stack Developer
 
-## Project info
+Hi, I'm Mehmood Tanoli, a Full-Stack Developer focused on building scalable web applications, SaaS products, and modern digital experiences.
 
-**URL**: https://your-project-url.com
+I specialize in turning ideas into production-ready applications with clean architecture, strong backend logic, and polished UI/UX.
 
-## How can I edit this code?
+👨‍💻 About This Portfolio
 
-There are several ways of editing your application.
+This portfolio showcases my full-stack projects, SaaS applications, and scalable systems.
+It reflects my ability to design, develop, and deploy complete web solutions — not just websites, but real products.
 
-**Use your preferred IDE**
+The goal is simple:
 
-If you want to work locally using your own IDE, you can clone this repo and push changes.
+Build systems that are scalable, secure, and business-ready.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+🛠 Tech Stack
 
-Follow these steps:
+Frontend
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+HTML5, CSS3, Tailwind CSS
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+JavaScript (ES6+)
 
-# Step 3: Install the necessary dependencies.
-npm i
+Responsive & Modern UI Design
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+Backend
 
-**Edit a file directly in GitHub**
+Node.js
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Express.js
 
-**Use GitHub Codespaces**
+REST APIs
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Authentication & Authorization
 
-## What technologies are used for this project?
+Database
 
-This project is built with:
+MongoDB / Supabase
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Relational & NoSQL data modeling
 
-## How can I deploy this project?
+Other Tools
 
-Build the project and deploy the output from the dist folder to your hosting provider of choice.
+Git & GitHub
+
+Cloud Deployment (Azure / Vercel / etc.)
+
+Figma (UI Design)
+
+API Integration
+
+💼 Featured Project
+🧩 Client Management System (SaaS)
+
+A scalable multi-tenant SaaS platform that helps businesses manage clients, projects, invoices, and team collaboration in one centralized dashboard.
+
+Key Highlights:
+
+Role-based access control
+
+Secure authentication
+
+Modular architecture
+
+Real-time updates
+
+Production-ready structure
+
+Built with scalability and clean system design in mind.
+
+🎯 What I Focus On
+
+Scalable full-stack systems
+
+SaaS architecture
+
+Clean UI with strong backend logic
+
+Performance & optimization
+
+Business-driven solutions
+
+🌍 Live Website
+
+🔗 [Add Your Portfolio Link Here]
+
+📬 Contact Me
+
+LinkedIn: [Add Link]
+
+GitHub: [Add Link]
+
+Email: [Add Email]
+
+⚡ Vision
+
+I’m not just building websites —
+I’m building digital products that scale.
