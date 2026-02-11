@@ -18,7 +18,7 @@ const Projects = () => {
       description:
         "A full-stack e-commerce application built with React, Tailwind CSS, Node.js, Express, and MongoDB. It features a modern, responsive UI for browsing products and managing the shopping cart, along with a RESTful backend API for handling products, users, and orders. The project demonstrates clean architecture, API integration, and end-to-end full-stack development with a focus on scalability and performance.",
       imageUrl: "/projects/E-commerce.png",
-      liveUrl: "https://example.com",
+      liveUrl: "",
       repoUrl: "https://github.com/mehmoodtanoli",
       tags: [
         "React",
@@ -35,7 +35,7 @@ const Projects = () => {
       description:
         "A scalable multi-tenant SaaS platform designed to help businesses manage clients, projects, invoices, and team collaboration in one centralized system. Built with a full-stack architecture, the application focuses on performance, security, and clean UI/UX. It includes role-based access control, real-time updates, and modular components to support growing teams and production-level deployment.",
       imageUrl: "",
-      liveUrl: "https://example.com",
+      liveUrl: "",
       repoUrl: "https://github.com/mehmoodtanoli",
       tags: ["React", "Tailwind", "Node.js", "Express", "Supabase"],
       status: "in-progress" as const,

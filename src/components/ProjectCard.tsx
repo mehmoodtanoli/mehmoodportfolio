@@ -55,14 +55,23 @@ const ProjectCard = ({
           ))}
         </div>
         <div className="flex flex-wrap gap-3">
-          <a
-            className={cn(buttonVariants({ size: "sm" }))}
-            href={liveUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Live
-          </a>
+          {liveUrl ? (
+            <a
+              className={cn(buttonVariants({ size: "sm" }))}
+              href={liveUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Live
+            </a>
+          ) : (
+            <button
+              className={cn(buttonVariants({ size: "sm", variant: "secondary" }))}
+              disabled
+            >
+              Coming Soon
+            </button>
+          )}
           <a
             className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
             href={repoUrl}
