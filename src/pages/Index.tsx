@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import HeroIntro from "@/components/HeroIntro";
+import HeroTrace from "@/components/HeroTrace";
 import Navbar from "@/components/Navbar";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
@@ -7,37 +6,19 @@ import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
-const Index = () => {
-  const [showContent, setShowContent] = useState(false);
-
-  const handleIntroComplete = () => {
-    setShowContent(true);
-  };
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, []);
-
-  return (
-    <div className="relative">
-      {!showContent && <HeroIntro onComplete={handleIntroComplete} />}
-
-      <div
-        className={`transition-opacity duration-1000 ${showContent ? "opacity-100" : "opacity-0"}`}
-      >
-        <Navbar show={showContent} />
-
-        <main className="pt-20">
-          <About />
-          <Projects />
-          <Skills />
-          <Contact />
-        </main>
-
-        <Footer />
-      </div>
-    </div>
-  );
-};
+const Index = () => (
+  <div>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main">
+      <HeroTrace />
+      <Projects />
+      <Skills />
+      <About />
+      <Contact />
+    </main>
+    <Footer />
+  </div>
+);
 
 export default Index;

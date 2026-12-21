@@ -23,21 +23,21 @@ const Section = ({
   const isCentered = align === "center";
 
   return (
-    <section id={id} className={cn("py-20 md:py-28", className)}>
-      <div className="max-w-6xl mx-auto px-6 md:px-12">
-        <div className={cn("space-y-6", isCentered && "text-center")}>
+    <section id={id} className={cn("content-section", className)}>
+      <div className="section-wrap">
+        <div className={cn("section-heading", isCentered && "text-center")}>
           {eyebrow ? (
-            <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
+            <p className="eyebrow">
               {eyebrow}
             </p>
           ) : null}
-          <h2 className="text-4xl md:text-6xl font-heading font-semibold text-foreground">
+          <h2 className="section-title">
             {title}
           </h2>
           {description ? (
             <p
               className={cn(
-                "text-lg text-muted-foreground max-w-2xl",
+                "section-description",
                 isCentered && "mx-auto",
               )}
             >
@@ -45,7 +45,7 @@ const Section = ({
             </p>
           ) : null}
         </div>
-        <div className="mt-12">{children}</div>
+        <div className="section-content">{children}</div>
       </div>
     </section>
   );

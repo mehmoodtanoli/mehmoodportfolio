@@ -1,115 +1,87 @@
-import { useState, type FormEvent } from "react";
+import type { FormEvent } from "react";
 import Section from "./Section";
 import { Button } from "./ui/button";
 
 const Contact = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle",
-  );
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setStatus("sending");
+    const formData = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(`Portfolio enquiry from ${formData.get("name") || "visitor"}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.get("name") || ""}\nEmail: ${formData.get("email") || ""}\n\n${formData.get("message") || ""}`,
+    );
 
-    try {
-      const response = await fetch("https://httpbin.org/post", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Request failed");
-      }
-
-      setStatus("sent");
-      setName("");
-      setEmail("");
-      setMessage("");
-    } catch (error) {
-      setStatus("error");
+    if (typeof window !== "undefined") {
+      window.location.href = `mailto:mehmoodtanoli1001@gmail.com?subject=${subject}&body=${body}`;
     }
   };
 
   return (
     <Section
       id="contact"
-      eyebrow="Contact"
-      title="Send me a quick note."
-      description="Have a project in mind or want to collaborate? Drop a message and I will reply soon."
+      eyebrow="04 / CONTACT"
+      title="Let’s build something useful."
+      description="Available for freelance projects and entry-level opportunities."
     >
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          <div className="space-y-2">
-            <label className="text-sm font-medium" htmlFor="name">
+      <div className="contact-grid">
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="form-field">
+            <label htmlFor="name">
               Name
             </label>
             <input
               id="name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              className="h-11 w-full rounded-xl border border-border/70 bg-background px-4 text-sm outline-none transition focus:border-primary"
+              name="name"
+              className="form-control"
               placeholder="Jordan Lee"
             />
           </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium" htmlFor="email">
+          <div className="form-field">
+            <label htmlFor="email">
               Email
             </label>
             <input
               id="email"
               type="email"
               required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="h-11 w-full rounded-xl border border-border/70 bg-background px-4 text-sm outline-none transition focus:border-primary"
+              name="email"
+              className="form-control"
               placeholder="you@company.com"
             />
           </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium" htmlFor="message">
+          <div className="form-field">
+            <label htmlFor="message">
               Message
             </label>
             <textarea
               id="message"
               required
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              className="min-h-[160px] w-full rounded-xl border border-border/70 bg-background px-4 py-3 text-sm outline-none transition focus:border-primary"
+              name="message"
+              className="form-control form-message"
               placeholder="Tell me about your project or idea."
             />
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button type="submit" disabled={status === "sending"}>
-              {status === "sending" ? "Sending..." : "Send message"}
+          <div className="form-submit">
+            <Button className="button button-primary" type="submit">
+              Open email app <span aria-hidden="true">↗</span>
             </Button>
-            {status === "sent" ? (
-              <span className="text-sm text-muted-foreground">
-                Thanks! I will reply soon.
-              </span>
-            ) : null}
-            {status === "error" ? (
-              <span className="text-sm text-destructive">
-                Something went wrong. Try again.
-              </span>
-            ) : null}
+            <span className="form-status" role="status">
+              Your message will open in your email app so you can send it directly.
+            </span>
           </div>
         </form>
 
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-border/70 bg-muted/30 p-6">
-            <p className="text-sm text-muted-foreground">
+        <div className="contact-details">
+          <div className="contact-card">
+            <p className="contact-label">
               Based in Abbottabad, Pakistan
             </p>
-            <p className="mt-2 text-lg font-heading font-semibold">
+            <a className="contact-email" href="mailto:mehmoodtanoli1001@gmail.com">
               mehmoodtanoli1001@gmail.com
-            </p>
+            </a>
           </div>
-          <div className="space-y-2">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="social-links">
+            <p className="eyebrow">
               Social
             </p>
             <div className="flex flex-wrap gap-3">
@@ -122,7 +94,7 @@ const Contact = () => {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm font-medium text-foreground transition-colors hover:text-muted-foreground"
+                  className="social-link"
                 >
                   {item.label}
                 </a>
