@@ -1,5 +1,3 @@
-import { buttonVariants } from "./ui/button";
-import { Card, CardContent } from "./ui/card";
 import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
@@ -8,6 +6,7 @@ interface ProjectCardProps {
   imageUrl?: string;
   liveUrl: string;
   repoUrl: string;
+  caseStudyUrl?: string;
   tags: string[];
   status?: "completed" | "in-progress";
 }
@@ -15,8 +14,10 @@ interface ProjectCardProps {
 const ProjectCard = ({
   title,
   description,
+  imageUrl,
   liveUrl,
   repoUrl,
+  caseStudyUrl,
   tags,
   status = "completed",
 }: ProjectCardProps) => {
@@ -26,65 +27,71 @@ const ProjectCard = ({
     : "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30";
   const statusLabel = isCompleted ? "Completed" : "In Progress";
   return (
-    <Card className="overflow-hidden h-full flex flex-col">
-      <CardContent className="p-6 sm:p-7 space-y-4 sm:space-y-5 flex flex-col flex-1">
+    <article className="project-card">
+      {imageUrl ? <img className="project-image" src={imageUrl} alt={`${title} project preview`} loading="lazy" decoding="async" /> : null}
+      <div className="project-content">
         <div className="flex items-start justify-between gap-2 sm:gap-3">
-          <h3 className="text-lg sm:text-xl md:text-2xl font-heading font-semibold text-foreground flex-1">
+          <h3 className="project-title">
             {title}
           </h3>
           <span
             className={cn(
-              "rounded-full border px-2.5 sm:px-3 py-1 text-xs font-medium whitespace-nowrap",
+              "project-status",
               statusColor,
             )}
           >
             {statusLabel}
           </span>
         </div>
-        <p className="text-sm sm:text-base leading-relaxed sm:leading-loose text-muted-foreground">
+        <p className="project-description">
           {description}
         </p>
         <div className="flex flex-wrap gap-2">
           {tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-border/70 bg-background px-3 py-1 text-xs text-muted-foreground"
+              className="tech-tag"
             >
               {tag}
             </span>
           ))}
         </div>
         <div className="flex flex-wrap gap-3">
+          {caseStudyUrl ? (
+            <a className="project-link project-link-live" href={caseStudyUrl}>
+              Case study <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
           {liveUrl ? (
             <a
-              className={cn(buttonVariants({ size: "sm" }))}
+              className="project-link project-link-live"
               href={liveUrl}
               target="_blank"
               rel="noreferrer"
             >
               Live
             </a>
-          ) : (
+          ) : !caseStudyUrl ? (
             <button
-              className={cn(
-                buttonVariants({ size: "sm", variant: "secondary" }),
-              )}
+              className="project-link project-link-disabled"
               disabled
             >
               Coming Soon
             </button>
-          )}
-          <a
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
-            href={repoUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
+          ) : null}
+          {repoUrl ? (
+            <a
+              className="project-link"
+              href={repoUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+          ) : null}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 };
 

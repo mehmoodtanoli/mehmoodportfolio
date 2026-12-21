@@ -4,10 +4,21 @@ import ProjectCard from "./ProjectCard";
 const Projects = () => {
   const projects = [
     {
+      title: "Natija",
+      description:
+        "A laboratory management system for small diagnostic labs. Core MVP workflows are built; QA and release preparation are pending.",
+      imageUrl: "",
+      liveUrl: "",
+      repoUrl: "",
+      caseStudyUrl: "/work/natija",
+      tags: ["React", "Express", "Prisma", "PostgreSQL"],
+      status: "in-progress" as const,
+    },
+    {
       title: "Gitlyzer",
       description:
         "Gitlyzer is a web application that analyzes GitHub profiles and repositories to provide clear insights into a developer’s activity and contributions. It presents data such as repository statistics, languages used, and contribution patterns through a clean and intuitive interface. The project focuses on API integration, data processing, and transforming raw GitHub data into meaningful, easy-to-understand insights.",
-      imageUrl: "/projects/gitlyzer.png",
+      imageUrl: "/projects/gitlyzer.webp",
       liveUrl: "https://git-scope-eight.vercel.app/",
       repoUrl: "https://github.com/mehmoodtanoli/GitScope.git",
       tags: ["React", "Tailwind CSS", "API Integrations"],
@@ -17,7 +28,7 @@ const Projects = () => {
       title: "E-Commerce Platform",
       description:
         "A full-stack e-commerce application built with React, Tailwind CSS, Node.js, Express, and MongoDB. It features a modern, responsive UI for browsing products and managing the shopping cart, along with a RESTful backend API for handling products, users, and orders. The project demonstrates clean architecture, API integration, and end-to-end full-stack development with a focus on scalability and performance.",
-      imageUrl: "/projects/E-commerce.png",
+      imageUrl: "/projects/e-commerce.webp",
       liveUrl: "",
       repoUrl: "https://github.com/mehmoodtanoli",
       tags: [
@@ -45,11 +56,11 @@ const Projects = () => {
   return (
     <Section
       id="projects"
-      eyebrow="Projects"
-      title="A few projects I am proud of."
-      description="Each project focuses on clarity, personality, and smooth interactions that make an immediate impact."
+      eyebrow="02 / SELECTED WORK"
+      title="Projects in progress and in the wild."
+      description="A selection of existing projects. Follow the links to explore the live sites and source."
     >
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="projects-grid">
         {projects.map((project) => (
           <ProjectCard key={project.title} {...project} />
         ))}
